@@ -1,0 +1,74 @@
+{
+  "$defs": {
+    "EventoPorMU": {
+      "properties": {
+        "idMU": {
+          "minimum": 1,
+          "title": "Idmu",
+          "type": "integer"
+        },
+        "qtd": {
+          "minimum": 0,
+          "title": "Qtd",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "idMU",
+        "qtd"
+      ],
+      "title": "EventoPorMU",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "eventos_total": {
+      "title": "Eventos Total",
+      "type": "integer"
+    },
+    "eventos_por_mu": {
+      "items": {
+        "$ref": "#/$defs/EventoPorMU"
+      },
+      "title": "Eventos Por Mu",
+      "type": "array"
+    },
+    "timestamp": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Timestamp"
+    },
+    "rx_iso": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Rx Iso"
+    },
+    "sem_comunicacao": {
+      "title": "Sem Comunicacao",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "eventos_total",
+    "eventos_por_mu",
+    "timestamp",
+    "rx_iso",
+    "sem_comunicacao"
+  ],
+  "title": "FiltragemMod4",
+  "type": "object"
+}

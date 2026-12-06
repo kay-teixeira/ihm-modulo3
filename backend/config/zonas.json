@@ -1,0 +1,50 @@
+[
+  {
+    "codigo": "ZONA_CENTRO",
+    "nome": "Centro Urbano",
+    "lat": -18.9186,
+    "lon": -48.2772,
+    "id_ini": 1,
+    "id_fim": 50000
+  },
+  {
+    "codigo": "ZONA_SUDOESTE",
+    "nome": "Sudoeste",
+    "lat": -18.935,
+    "lon": -48.295,
+    "id_ini": 50001,
+    "id_fim": 100000
+  },
+  {
+    "codigo": "ZONA_LESTE",
+    "nome": "Santa Mônica",
+    "lat": -18.905,
+    "lon": -48.25,
+    "id_ini": 100001,
+    "id_fim": 150000
+  },
+  {
+    "codigo": "ZONA_NORTE",
+    "nome": "Distrito Industrial",
+    "lat": -18.9,
+    "lon": -48.28,
+    "id_ini": 150001,
+    "id_fim": 200000
+  },
+  {
+    "codigo": "ZONA_SUL",
+    "nome": "Sul",
+    "lat": -18.95,
+    "lon": -48.27,
+    "id_ini": 200001,
+    "id_fim": 250000
+  },
+  {
+    "codigo": "ZONA_OESTE",
+    "nome": "Oeste",
+    "lat": -18.92,
+    "lon": -48.31,
+    "id_ini": 250001,
+    "id_fim": 300000
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "$defs": {
+    "EventoPorMU": {
+      "properties": {
+        "idMU": {
+          "minimum": 1,
+          "title": "Idmu",
+          "type": "integer"
+        },
+        "qtd": {
+          "minimum": 0,
+          "title": "Qtd",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "idMU",
+        "qtd"
+      ],
+      "title": "EventoPorMU",
+      "type": "object"
+    }
+  },
+  "description": "Payload UDP 104/1 — filtragem (Módulo 4).",
+  "properties": {
+    "URI": {
+      "const": "104/1",
+      "title": "Uri",
+      "type": "string"
+    },
+    "eventos_total": {
+      "minimum": 0,
+      "title": "Eventos Total",
+      "type": "integer"
+    },
+    "eventos_por_mu": {
+      "items": {
+        "$ref": "#/$defs/EventoPorMU"
+      },
+      "title": "Eventos Por Mu",
+      "type": "array"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    }
+  },
+  "required": [
+    "URI",
+    "eventos_total",
+    "eventos_por_mu",
+    "timestamp"
+  ],
+  "title": "Payload104_1",
+  "type": "object"
+}

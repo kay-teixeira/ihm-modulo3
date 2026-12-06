@@ -1,0 +1,30 @@
+{
+  "description": "Payload UDP 106/2 — estado do atuador (Módulo 6).",
+  "properties": {
+    "URI": {
+      "const": "106/2",
+      "title": "Uri",
+      "type": "string"
+    },
+    "id_rele": {
+      "minimum": 1,
+      "title": "Id Rele",
+      "type": "integer"
+    },
+    "estado_atual": {
+      "enum": [
+        "ABERTO",
+        "FECHADO"
+      ],
+      "title": "Estado Atual",
+      "type": "string"
+    }
+  },
+  "required": [
+    "URI",
+    "id_rele",
+    "estado_atual"
+  ],
+  "title": "Payload106_2",
+  "type": "object"
+}

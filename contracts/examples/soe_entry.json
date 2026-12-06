@@ -1,0 +1,15 @@
+{
+  "soe_id": 1,
+  "rx_iso": "2026-12-03T22:00:00.120Z",
+  "ts_src": "2026-10-27T10:00:00Z",
+  "uri": "105/1",
+  "id_alarme": 1,
+  "codigo_evento": 1,
+  "area_afetada": "ZONA_LESTE",
+  "status": "PROCESSADO",
+  "motivo": "REGIONAL_ABERTO",
+  "alerta_id": "REG-1",
+  "mensagem": "Falta_Energia em ZONA_LESTE (612 consumidores)",
+  "copias": 1,
+  "lat_proc_ms": 0.8
+}

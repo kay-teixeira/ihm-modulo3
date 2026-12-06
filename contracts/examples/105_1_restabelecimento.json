@@ -1,0 +1,16 @@
+{
+  "URI": "105/1",
+  "id_alarme": 2,
+  "timestamp": "2026-10-27T10:25:00Z",
+  "codigo_evento": 0,
+  "causa_raiz": "Operacao_Normal",
+  "regra_disparada": "REGRA_1_VOLUME",
+  "area_afetada": "ZONA_LESTE",
+  "qtd_pacotes_associados": 3870,
+  "poligono": [
+    [-18.9068, -48.2517],
+    [-18.9031, -48.2512],
+    [-18.9033, -48.2483],
+    [-18.9066, -48.2486]
+  ]
+}

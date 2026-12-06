@@ -1,0 +1,723 @@
+{
+  "$defs": {
+    "AlertaAtuacao": {
+      "additionalProperties": false,
+      "description": "Alerta 106/3 — falha de atuação, sem campos de mapa.",
+      "properties": {
+        "alerta_id": {
+          "title": "Alerta Id",
+          "type": "string"
+        },
+        "tipo": {
+          "const": "ATUACAO",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "uri": {
+          "const": "106/3",
+          "title": "Uri",
+          "type": "string"
+        },
+        "estado": {
+          "enum": [
+            "ATIVO",
+            "NORMALIZADO"
+          ],
+          "title": "Estado",
+          "type": "string"
+        },
+        "reconhecido": {
+          "title": "Reconhecido",
+          "type": "boolean"
+        },
+        "id_rele": {
+          "title": "Id Rele",
+          "type": "integer"
+        },
+        "estado_comandado": {
+          "title": "Estado Comandado",
+          "type": "string"
+        },
+        "estado_atual": {
+          "title": "Estado Atual",
+          "type": "string"
+        },
+        "ts_src": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ts Src"
+        },
+        "rx_iso": {
+          "format": "date-time",
+          "title": "Rx Iso",
+          "type": "string"
+        }
+      },
+      "required": [
+        "alerta_id",
+        "tipo",
+        "uri",
+        "estado",
+        "reconhecido",
+        "id_rele",
+        "estado_comandado",
+        "estado_atual",
+        "ts_src",
+        "rx_iso"
+      ],
+      "title": "AlertaAtuacao",
+      "type": "object"
+    },
+    "AlertaOscilacao": {
+      "additionalProperties": false,
+      "description": "Alerta 105/2 — sem campos de mapa (D5).",
+      "properties": {
+        "alerta_id": {
+          "title": "Alerta Id",
+          "type": "string"
+        },
+        "tipo": {
+          "const": "OSCILACAO",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "uri": {
+          "const": "105/2",
+          "title": "Uri",
+          "type": "string"
+        },
+        "estado": {
+          "const": "ATIVO",
+          "title": "Estado",
+          "type": "string"
+        },
+        "reconhecido": {
+          "title": "Reconhecido",
+          "type": "boolean"
+        },
+        "id_consumidor": {
+          "title": "Id Consumidor",
+          "type": "integer"
+        },
+        "area_afetada": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Area Afetada"
+        },
+        "fora_de_foco": {
+          "title": "Fora De Foco",
+          "type": "boolean"
+        },
+        "causa_raiz": {
+          "title": "Causa Raiz",
+          "type": "string"
+        },
+        "regra_disparada": {
+          "title": "Regra Disparada",
+          "type": "string"
+        },
+        "frequencia_quedas": {
+          "title": "Frequencia Quedas",
+          "type": "integer"
+        },
+        "ocorrencias": {
+          "title": "Ocorrencias",
+          "type": "integer"
+        },
+        "ultimo_id_alarme": {
+          "title": "Ultimo Id Alarme",
+          "type": "integer"
+        },
+        "ts_src": {
+          "format": "date-time",
+          "title": "Ts Src",
+          "type": "string"
+        },
+        "rx_iso": {
+          "format": "date-time",
+          "title": "Rx Iso",
+          "type": "string"
+        }
+      },
+      "required": [
+        "alerta_id",
+        "tipo",
+        "uri",
+        "estado",
+        "reconhecido",
+        "id_consumidor",
+        "area_afetada",
+        "fora_de_foco",
+        "causa_raiz",
+        "regra_disparada",
+        "frequencia_quedas",
+        "ocorrencias",
+        "ultimo_id_alarme",
+        "ts_src",
+        "rx_iso"
+      ],
+      "title": "AlertaOscilacao",
+      "type": "object"
+    },
+    "AlertaProtecao": {
+      "additionalProperties": false,
+      "description": "Alerta 102/1 — sem campos de mapa.",
+      "properties": {
+        "alerta_id": {
+          "title": "Alerta Id",
+          "type": "string"
+        },
+        "tipo": {
+          "const": "PROTECAO",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "uri": {
+          "const": "102/1",
+          "title": "Uri",
+          "type": "string"
+        },
+        "estado": {
+          "enum": [
+            "ATIVO",
+            "NORMALIZADO"
+          ],
+          "title": "Estado",
+          "type": "string"
+        },
+        "reconhecido": {
+          "title": "Reconhecido",
+          "type": "boolean"
+        },
+        "idMU": {
+          "title": "Idmu",
+          "type": "integer"
+        },
+        "tipo_falha": {
+          "title": "Tipo Falha",
+          "type": "string"
+        },
+        "status_evento": {
+          "title": "Status Evento",
+          "type": "string"
+        },
+        "repeticoes": {
+          "title": "Repeticoes",
+          "type": "integer"
+        },
+        "ts_inicio_src": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ts Inicio Src"
+        },
+        "ts_fim_src": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ts Fim Src"
+        },
+        "rx_inicio_iso": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rx Inicio Iso"
+        },
+        "rx_fim_iso": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rx Fim Iso"
+        }
+      },
+      "required": [
+        "alerta_id",
+        "tipo",
+        "uri",
+        "estado",
+        "reconhecido",
+        "idMU",
+        "tipo_falha",
+        "status_evento",
+        "repeticoes",
+        "ts_inicio_src",
+        "ts_fim_src",
+        "rx_inicio_iso",
+        "rx_fim_iso"
+      ],
+      "title": "AlertaProtecao",
+      "type": "object"
+    },
+    "AlertaRegional": {
+      "properties": {
+        "alerta_id": {
+          "title": "Alerta Id",
+          "type": "string"
+        },
+        "tipo": {
+          "const": "REGIONAL",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "uri": {
+          "const": "105/1",
+          "title": "Uri",
+          "type": "string"
+        },
+        "estado": {
+          "enum": [
+            "ATIVO",
+            "NORMALIZADO"
+          ],
+          "title": "Estado",
+          "type": "string"
+        },
+        "reconhecido": {
+          "title": "Reconhecido",
+          "type": "boolean"
+        },
+        "area_afetada": {
+          "title": "Area Afetada",
+          "type": "string"
+        },
+        "fora_de_foco": {
+          "title": "Fora De Foco",
+          "type": "boolean"
+        },
+        "visivel_no_mapa": {
+          "title": "Visivel No Mapa",
+          "type": "boolean"
+        },
+        "causa_raiz": {
+          "title": "Causa Raiz",
+          "type": "string"
+        },
+        "regra_disparada": {
+          "title": "Regra Disparada",
+          "type": "string"
+        },
+        "qtd_consumidores_abertura": {
+          "title": "Qtd Consumidores Abertura",
+          "type": "integer"
+        },
+        "qtd_consumidores_restabelecimento": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Qtd Consumidores Restabelecimento"
+        },
+        "poligono": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ]
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Poligono"
+        },
+        "poligono_ultimo": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ]
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Poligono Ultimo"
+        },
+        "marcador": {
+          "anyOf": [
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Marcador"
+        },
+        "id_alarme_abertura": {
+          "title": "Id Alarme Abertura",
+          "type": "integer"
+        },
+        "id_alarme_restabelecimento": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Id Alarme Restabelecimento"
+        },
+        "ts_abertura_src": {
+          "format": "date-time",
+          "title": "Ts Abertura Src",
+          "type": "string"
+        },
+        "ts_restabelecimento_src": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ts Restabelecimento Src"
+        },
+        "duracao_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duracao S"
+        },
+        "rx_abertura_iso": {
+          "format": "date-time",
+          "title": "Rx Abertura Iso",
+          "type": "string"
+        },
+        "atualizacoes": {
+          "title": "Atualizacoes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "alerta_id",
+        "tipo",
+        "uri",
+        "estado",
+        "reconhecido",
+        "area_afetada",
+        "fora_de_foco",
+        "visivel_no_mapa",
+        "causa_raiz",
+        "regra_disparada",
+        "qtd_consumidores_abertura",
+        "qtd_consumidores_restabelecimento",
+        "poligono",
+        "poligono_ultimo",
+        "marcador",
+        "id_alarme_abertura",
+        "id_alarme_restabelecimento",
+        "ts_abertura_src",
+        "ts_restabelecimento_src",
+        "duracao_s",
+        "rx_abertura_iso",
+        "atualizacoes"
+      ],
+      "title": "AlertaRegional",
+      "type": "object"
+    },
+    "SoeEntry": {
+      "properties": {
+        "soe_id": {
+          "title": "Soe Id",
+          "type": "integer"
+        },
+        "rx_iso": {
+          "format": "date-time",
+          "title": "Rx Iso",
+          "type": "string"
+        },
+        "ts_src": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ts Src"
+        },
+        "uri": {
+          "title": "Uri",
+          "type": "string"
+        },
+        "id_alarme": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Id Alarme"
+        },
+        "codigo_evento": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Codigo Evento"
+        },
+        "area_afetada": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Area Afetada"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "motivo": {
+          "title": "Motivo",
+          "type": "string"
+        },
+        "alerta_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Alerta Id"
+        },
+        "mensagem": {
+          "title": "Mensagem",
+          "type": "string"
+        },
+        "copias": {
+          "title": "Copias",
+          "type": "integer"
+        },
+        "lat_proc_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Lat Proc Ms"
+        }
+      },
+      "required": [
+        "soe_id",
+        "rx_iso",
+        "ts_src",
+        "uri",
+        "id_alarme",
+        "codigo_evento",
+        "area_afetada",
+        "status",
+        "motivo",
+        "alerta_id",
+        "mensagem",
+        "copias",
+        "lat_proc_ms"
+      ],
+      "title": "SoeEntry",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "type": {
+      "const": "evento",
+      "title": "Type",
+      "type": "string"
+    },
+    "seq": {
+      "title": "Seq",
+      "type": "integer"
+    },
+    "server_ts_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "title": "Server Ts Ms"
+    },
+    "t_rx_server_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "T Rx Server Ms"
+    },
+    "lat_proc_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lat Proc Ms"
+    },
+    "acao": {
+      "title": "Acao",
+      "type": "string"
+    },
+    "alerta": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AlertaRegional"
+        },
+        {
+          "$ref": "#/$defs/AlertaOscilacao"
+        },
+        {
+          "$ref": "#/$defs/AlertaProtecao"
+        },
+        {
+          "$ref": "#/$defs/AlertaAtuacao"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Alerta"
+    },
+    "soe": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SoeEntry"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "type",
+    "seq",
+    "server_ts_ms",
+    "acao",
+    "alerta",
+    "soe"
+  ],
+  "title": "WsEvento",
+  "type": "object"
+}

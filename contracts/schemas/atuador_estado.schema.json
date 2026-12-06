@@ -1,0 +1,138 @@
+{
+  "$defs": {
+    "ComandoAtuadorInfo": {
+      "properties": {
+        "comando": {
+          "enum": [
+            "ABRIR",
+            "FECHAR"
+          ],
+          "title": "Comando",
+          "type": "string"
+        },
+        "enviado_iso": {
+          "format": "date-time",
+          "title": "Enviado Iso",
+          "type": "string"
+        },
+        "estado": {
+          "enum": [
+            "PENDENTE",
+            "CONFIRMADO",
+            "SEM_CONFIRMACAO",
+            "FALHA_ATUACAO"
+          ],
+          "title": "Estado",
+          "type": "string"
+        }
+      },
+      "required": [
+        "comando",
+        "enviado_iso",
+        "estado"
+      ],
+      "title": "ComandoAtuadorInfo",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "id_rele": {
+      "title": "Id Rele",
+      "type": "integer"
+    },
+    "idMU": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Idmu"
+    },
+    "estado_atual": {
+      "anyOf": [
+        {
+          "enum": [
+            "ABERTO",
+            "FECHADO"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Estado Atual"
+    },
+    "estado_comandado": {
+      "anyOf": [
+        {
+          "enum": [
+            "ABERTO",
+            "FECHADO"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Estado Comandado"
+    },
+    "falha_atuacao": {
+      "title": "Falha Atuacao",
+      "type": "boolean"
+    },
+    "ultimo_rx_iso": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Ultimo Rx Iso"
+    },
+    "sem_comunicacao": {
+      "title": "Sem Comunicacao",
+      "type": "boolean"
+    },
+    "comando_pendente": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ComandoAtuadorInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "ultimo_comando": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ComandoAtuadorInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "id_rele",
+    "idMU",
+    "estado_atual",
+    "estado_comandado",
+    "falha_atuacao",
+    "ultimo_rx_iso",
+    "sem_comunicacao"
+  ],
+  "title": "AtuadorEstado",
+  "type": "object"
+}

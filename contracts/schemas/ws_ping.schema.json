@@ -1,0 +1,26 @@
+{
+  "properties": {
+    "type": {
+      "const": "ping",
+      "title": "Type",
+      "type": "string"
+    },
+    "t0": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "title": "T0"
+    }
+  },
+  "required": [
+    "type",
+    "t0"
+  ],
+  "title": "WsPing",
+  "type": "object"
+}

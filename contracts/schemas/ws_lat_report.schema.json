@@ -1,0 +1,48 @@
+{
+  "properties": {
+    "type": {
+      "const": "lat_report",
+      "title": "Type",
+      "type": "string"
+    },
+    "seq": {
+      "title": "Seq",
+      "type": "integer"
+    },
+    "alerta_id": {
+      "title": "Alerta Id",
+      "type": "string"
+    },
+    "lat_ui_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "title": "Lat Ui Ms"
+    },
+    "lat_e2e_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "title": "Lat E2E Ms"
+    }
+  },
+  "required": [
+    "type",
+    "seq",
+    "alerta_id",
+    "lat_ui_ms",
+    "lat_e2e_ms"
+  ],
+  "title": "WsLatReport",
+  "type": "object"
+}

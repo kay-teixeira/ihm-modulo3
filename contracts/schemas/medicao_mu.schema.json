@@ -1,0 +1,88 @@
+{
+  "$defs": {
+    "MedicaoAlteracao": {
+      "properties": {
+        "variavelDescrepante": {
+          "title": "Variaveldescrepante",
+          "type": "string"
+        },
+        "faseDescrepante": {
+          "title": "Fasedescrepante",
+          "type": "string"
+        },
+        "ts_src": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ts Src"
+        }
+      },
+      "required": [
+        "variavelDescrepante",
+        "faseDescrepante"
+      ],
+      "title": "MedicaoAlteracao",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "idMU": {
+      "title": "Idmu",
+      "type": "integer"
+    },
+    "idAtivo": {
+      "title": "Idativo",
+      "type": "string"
+    },
+    "ultimo_rx_iso": {
+      "format": "date-time",
+      "title": "Ultimo Rx Iso",
+      "type": "string"
+    },
+    "pacotes": {
+      "title": "Pacotes",
+      "type": "integer"
+    },
+    "ultimo": {
+      "additionalProperties": true,
+      "title": "Ultimo",
+      "type": "object"
+    },
+    "janela": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Janela",
+      "type": "array"
+    },
+    "alteracao": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MedicaoAlteracao"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "idMU",
+    "idAtivo",
+    "ultimo_rx_iso",
+    "pacotes",
+    "ultimo",
+    "janela"
+  ],
+  "title": "MedicaoMU",
+  "type": "object"
+}

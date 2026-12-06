@@ -1,0 +1,10 @@
+{
+  "URI": "105/2",
+  "id_alarme": 3,
+  "timestamp": "2026-10-27T10:05:00Z",
+  "codigo_evento": 3,
+  "causa_raiz": "Oscilacao_Intermitente",
+  "regra_disparada": "REGRA_2_OSCILACAO",
+  "id_consumidor": 123456,
+  "frequencia_quedas": 3
+}

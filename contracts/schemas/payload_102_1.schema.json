@@ -1,0 +1,39 @@
+{
+  "description": "Payload UDP 102/1 — proteção (Módulo 2).",
+  "properties": {
+    "URI": {
+      "const": "102/1",
+      "title": "Uri",
+      "type": "string"
+    },
+    "idMU": {
+      "minimum": 1,
+      "title": "Idmu",
+      "type": "integer"
+    },
+    "tipo_falha": {
+      "maxLength": 64,
+      "title": "Tipo Falha",
+      "type": "string"
+    },
+    "status_evento": {
+      "maxLength": 64,
+      "title": "Status Evento",
+      "type": "string"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    }
+  },
+  "required": [
+    "URI",
+    "idMU",
+    "tipo_falha",
+    "status_evento",
+    "timestamp"
+  ],
+  "title": "Payload102_1",
+  "type": "object"
+}

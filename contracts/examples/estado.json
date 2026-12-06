@@ -1,0 +1,17 @@
+{
+  "seq": 12,
+  "config": {
+    "zona_foco": "ZONA_LESTE",
+    "centro": [-18.905, -48.25],
+    "zoom": 14,
+    "politica_outras_zonas": "log_only",
+    "deadline_alarme_ms": 500
+  },
+  "alertas": [],
+  "soe": [],
+  "outros_modulos": {},
+  "medicao_por_mu": {},
+  "filtragem_mod4": null,
+  "atuadores": {},
+  "metricas": {}
+}

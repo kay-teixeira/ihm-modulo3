@@ -1,0 +1,1 @@
+"""Pipeline: parser → dedup → processor."""

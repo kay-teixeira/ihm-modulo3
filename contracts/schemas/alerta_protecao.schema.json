@@ -1,0 +1,113 @@
+{
+  "additionalProperties": false,
+  "description": "Alerta 102/1 — sem campos de mapa.",
+  "properties": {
+    "alerta_id": {
+      "title": "Alerta Id",
+      "type": "string"
+    },
+    "tipo": {
+      "const": "PROTECAO",
+      "title": "Tipo",
+      "type": "string"
+    },
+    "uri": {
+      "const": "102/1",
+      "title": "Uri",
+      "type": "string"
+    },
+    "estado": {
+      "enum": [
+        "ATIVO",
+        "NORMALIZADO"
+      ],
+      "title": "Estado",
+      "type": "string"
+    },
+    "reconhecido": {
+      "title": "Reconhecido",
+      "type": "boolean"
+    },
+    "idMU": {
+      "title": "Idmu",
+      "type": "integer"
+    },
+    "tipo_falha": {
+      "title": "Tipo Falha",
+      "type": "string"
+    },
+    "status_evento": {
+      "title": "Status Evento",
+      "type": "string"
+    },
+    "repeticoes": {
+      "title": "Repeticoes",
+      "type": "integer"
+    },
+    "ts_inicio_src": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Ts Inicio Src"
+    },
+    "ts_fim_src": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Ts Fim Src"
+    },
+    "rx_inicio_iso": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Rx Inicio Iso"
+    },
+    "rx_fim_iso": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Rx Fim Iso"
+    }
+  },
+  "required": [
+    "alerta_id",
+    "tipo",
+    "uri",
+    "estado",
+    "reconhecido",
+    "idMU",
+    "tipo_falha",
+    "status_evento",
+    "repeticoes",
+    "ts_inicio_src",
+    "ts_fim_src",
+    "rx_inicio_iso",
+    "rx_fim_iso"
+  ],
+  "title": "AlertaProtecao",
+  "type": "object"
+}

@@ -1,0 +1,222 @@
+{
+  "$defs": {
+    "MedidaFase": {
+      "properties": {
+        "fase": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "N"
+          ],
+          "title": "Fase",
+          "type": "string"
+        },
+        "tensao": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Tensao"
+        },
+        "corrente": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Corrente"
+        },
+        "angTensao": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Angtensao"
+        },
+        "potApaVA": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Potapava"
+        },
+        "potReatVAr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Potreatvar"
+        },
+        "potRealW": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Potrealw"
+        },
+        "fatorP": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Fatorp"
+        },
+        "freq": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Freq"
+        }
+      },
+      "required": [
+        "fase",
+        "tensao",
+        "corrente",
+        "angTensao",
+        "potApaVA",
+        "potReatVAr",
+        "potRealW",
+        "fatorP",
+        "freq"
+      ],
+      "title": "MedidaFase",
+      "type": "object"
+    }
+  },
+  "description": "Payload UDP 99/1 e 99/2 — medição (Módulo 1).",
+  "properties": {
+    "URI": {
+      "enum": [
+        "99/1",
+        "99/2"
+      ],
+      "title": "Uri",
+      "type": "string"
+    },
+    "idMU": {
+      "minimum": 1,
+      "title": "Idmu",
+      "type": "integer"
+    },
+    "idAtivo": {
+      "maxLength": 64,
+      "title": "Idativo",
+      "type": "string"
+    },
+    "numPct": {
+      "title": "Numpct",
+      "type": "integer"
+    },
+    "timpeStamping": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Timpestamping"
+    },
+    "timestamp": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Timestamp"
+    },
+    "freqEnvioMS": {
+      "title": "Freqenvioms",
+      "type": "integer"
+    },
+    "medidas": {
+      "items": {
+        "$ref": "#/$defs/MedidaFase"
+      },
+      "title": "Medidas",
+      "type": "array"
+    },
+    "variavelDescrepante": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Variaveldescrepante"
+    },
+    "faseDescrepante": {
+      "anyOf": [
+        {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "N"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fasedescrepante"
+    }
+  },
+  "required": [
+    "URI",
+    "idMU",
+    "idAtivo",
+    "numPct",
+    "freqEnvioMS",
+    "medidas"
+  ],
+  "title": "Payload99",
+  "type": "object"
+}

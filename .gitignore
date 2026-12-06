@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+
+# Ambiente e segredos
+.env
+.env.local
+
+# Logs e estado local do simulador
+logs/
+*.log
+scripts/.sim_state.json
+
+# Node portátil local (não versionar)
+tools/
+
+# Tipos gerados (regeneráveis via npm run gen:types)
+# Mantidos no repo na etapa 1 para revisão sem Node no PATH.
+# frontend/src/types/generated/
+
+# Editor / SO
+.vscode/
+.idea/
+Thumbs.db

@@ -1,0 +1,15 @@
+{
+  "alerta_id": "PROT-1",
+  "tipo": "PROTECAO",
+  "uri": "102/1",
+  "estado": "ATIVO",
+  "reconhecido": false,
+  "idMU": 1,
+  "tipo_falha": "ANSI_50",
+  "status_evento": "INICIO",
+  "repeticoes": 1,
+  "ts_inicio_src": "2026-10-27T10:00:00Z",
+  "ts_fim_src": null,
+  "rx_inicio_iso": "2026-12-04T01:00:00Z",
+  "rx_fim_iso": null
+}

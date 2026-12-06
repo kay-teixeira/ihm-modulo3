@@ -1,0 +1,75 @@
+{
+  "additionalProperties": false,
+  "description": "Alerta 106/3 — falha de atuação, sem campos de mapa.",
+  "properties": {
+    "alerta_id": {
+      "title": "Alerta Id",
+      "type": "string"
+    },
+    "tipo": {
+      "const": "ATUACAO",
+      "title": "Tipo",
+      "type": "string"
+    },
+    "uri": {
+      "const": "106/3",
+      "title": "Uri",
+      "type": "string"
+    },
+    "estado": {
+      "enum": [
+        "ATIVO",
+        "NORMALIZADO"
+      ],
+      "title": "Estado",
+      "type": "string"
+    },
+    "reconhecido": {
+      "title": "Reconhecido",
+      "type": "boolean"
+    },
+    "id_rele": {
+      "title": "Id Rele",
+      "type": "integer"
+    },
+    "estado_comandado": {
+      "title": "Estado Comandado",
+      "type": "string"
+    },
+    "estado_atual": {
+      "title": "Estado Atual",
+      "type": "string"
+    },
+    "ts_src": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Ts Src"
+    },
+    "rx_iso": {
+      "format": "date-time",
+      "title": "Rx Iso",
+      "type": "string"
+    }
+  },
+  "required": [
+    "alerta_id",
+    "tipo",
+    "uri",
+    "estado",
+    "reconhecido",
+    "id_rele",
+    "estado_comandado",
+    "estado_atual",
+    "ts_src",
+    "rx_iso"
+  ],
+  "title": "AlertaAtuacao",
+  "type": "object"
+}

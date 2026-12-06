@@ -1,0 +1,117 @@
+{
+  "properties": {
+    "soe_id": {
+      "title": "Soe Id",
+      "type": "integer"
+    },
+    "rx_iso": {
+      "format": "date-time",
+      "title": "Rx Iso",
+      "type": "string"
+    },
+    "ts_src": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Ts Src"
+    },
+    "uri": {
+      "title": "Uri",
+      "type": "string"
+    },
+    "id_alarme": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Id Alarme"
+    },
+    "codigo_evento": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Codigo Evento"
+    },
+    "area_afetada": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Area Afetada"
+    },
+    "status": {
+      "title": "Status",
+      "type": "string"
+    },
+    "motivo": {
+      "title": "Motivo",
+      "type": "string"
+    },
+    "alerta_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Alerta Id"
+    },
+    "mensagem": {
+      "title": "Mensagem",
+      "type": "string"
+    },
+    "copias": {
+      "title": "Copias",
+      "type": "integer"
+    },
+    "lat_proc_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "title": "Lat Proc Ms"
+    }
+  },
+  "required": [
+    "soe_id",
+    "rx_iso",
+    "ts_src",
+    "uri",
+    "id_alarme",
+    "codigo_evento",
+    "area_afetada",
+    "status",
+    "motivo",
+    "alerta_id",
+    "mensagem",
+    "copias",
+    "lat_proc_ms"
+  ],
+  "title": "SoeEntry",
+  "type": "object"
+}

@@ -1,0 +1,17 @@
+{
+  "alerta_id": "OSC-123456",
+  "tipo": "OSCILACAO",
+  "uri": "105/2",
+  "estado": "ATIVO",
+  "reconhecido": false,
+  "id_consumidor": 123456,
+  "area_afetada": "ZONA_LESTE",
+  "fora_de_foco": false,
+  "causa_raiz": "Oscilacao_Intermitente",
+  "regra_disparada": "REGRA_2_OSCILACAO",
+  "frequencia_quedas": 3,
+  "ocorrencias": 1,
+  "ultimo_id_alarme": 3,
+  "ts_src": "2026-10-27T10:05:00Z",
+  "rx_iso": "2026-12-03T22:00:01.000Z"
+}

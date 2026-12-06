@@ -1,0 +1,32 @@
+{
+  "properties": {
+    "type": {
+      "const": "metricas",
+      "title": "Type",
+      "type": "string"
+    },
+    "server_ts_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "title": "Server Ts Ms"
+    },
+    "metricas": {
+      "additionalProperties": true,
+      "title": "Metricas",
+      "type": "object"
+    }
+  },
+  "required": [
+    "type",
+    "server_ts_ms",
+    "metricas"
+  ],
+  "title": "WsMetricas",
+  "type": "object"
+}

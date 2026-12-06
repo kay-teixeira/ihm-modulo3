@@ -1,0 +1,52 @@
+{
+  "type": "evento",
+  "seq": 13,
+  "server_ts_ms": 1764799200500.0,
+  "t_rx_server_ms": 1764799200499.0,
+  "lat_proc_ms": 0.8,
+  "acao": "REGIONAL_ABERTO",
+  "alerta": {
+    "alerta_id": "REG-1",
+    "tipo": "REGIONAL",
+    "uri": "105/1",
+    "estado": "ATIVO",
+    "reconhecido": false,
+    "area_afetada": "ZONA_LESTE",
+    "fora_de_foco": false,
+    "visivel_no_mapa": true,
+    "causa_raiz": "Falta_Energia",
+    "regra_disparada": "REGRA_1_VOLUME",
+    "qtd_consumidores_abertura": 612,
+    "qtd_consumidores_restabelecimento": null,
+    "poligono": [
+      [-18.9068, -48.2517],
+      [-18.9031, -48.2512],
+      [-18.9033, -48.2483],
+      [-18.9066, -48.2486]
+    ],
+    "poligono_ultimo": null,
+    "marcador": [-18.90495, -48.24995],
+    "id_alarme_abertura": 1,
+    "id_alarme_restabelecimento": null,
+    "ts_abertura_src": "2026-10-27T10:00:00Z",
+    "ts_restabelecimento_src": null,
+    "duracao_s": null,
+    "rx_abertura_iso": "2026-12-03T22:00:00.120Z",
+    "atualizacoes": 0
+  },
+  "soe": {
+    "soe_id": 1,
+    "rx_iso": "2026-12-03T22:00:00.120Z",
+    "ts_src": "2026-10-27T10:00:00Z",
+    "uri": "105/1",
+    "id_alarme": 1,
+    "codigo_evento": 1,
+    "area_afetada": "ZONA_LESTE",
+    "status": "PROCESSADO",
+    "motivo": "REGIONAL_ABERTO",
+    "alerta_id": "REG-1",
+    "mensagem": "Falta_Energia em ZONA_LESTE (612 consumidores)",
+    "copias": 1,
+    "lat_proc_ms": 0.8
+  }
+}

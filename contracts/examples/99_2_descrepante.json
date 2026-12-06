@@ -1,0 +1,23 @@
+{
+  "URI": "99/2",
+  "idMU": 3,
+  "idAtivo": "TR1",
+  "numPct": 1521,
+  "timestamp": "2026-10-30T10:15:00.200Z",
+  "freqEnvioMS": 100,
+  "medidas": [
+    {
+      "fase": "B",
+      "tensao": 13750.0,
+      "corrente": 22.5,
+      "angTensao": 120.0,
+      "potApaVA": 309375.0,
+      "potReatVAr": 45000.0,
+      "potRealW": 300000.0,
+      "fatorP": 0.97,
+      "freq": 60.0
+    }
+  ],
+  "variavelDescrepante": "corrente",
+  "faseDescrepante": "B"
+}

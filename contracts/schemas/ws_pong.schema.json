@@ -1,0 +1,38 @@
+{
+  "properties": {
+    "type": {
+      "const": "pong",
+      "title": "Type",
+      "type": "string"
+    },
+    "t0": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "title": "T0"
+    },
+    "server_ts_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "title": "Server Ts Ms"
+    }
+  },
+  "required": [
+    "type",
+    "t0",
+    "server_ts_ms"
+  ],
+  "title": "WsPong",
+  "type": "object"
+}

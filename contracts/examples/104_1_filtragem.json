@@ -1,0 +1,9 @@
+{
+  "URI": "104/1",
+  "eventos_total": 15,
+  "eventos_por_mu": [
+    { "idMU": 1, "qtd": 10 },
+    { "idMU": 2, "qtd": 5 }
+  ],
+  "timestamp": "2026-10-30T10:15:00.500Z"
+}

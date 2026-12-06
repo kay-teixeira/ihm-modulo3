@@ -1,0 +1,40 @@
+{
+  "description": "Pacote UDP 100/11 enviado (formato provisório).",
+  "properties": {
+    "URI": {
+      "const": "100/11",
+      "title": "Uri",
+      "type": "string"
+    },
+    "idMU": {
+      "minimum": 1,
+      "title": "Idmu",
+      "type": "integer"
+    },
+    "parametro": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Parametro",
+      "type": "string"
+    },
+    "valor": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "title": "Valor"
+    }
+  },
+  "required": [
+    "URI",
+    "idMU",
+    "parametro",
+    "valor"
+  ],
+  "title": "Payload100_11",
+  "type": "object"
+}

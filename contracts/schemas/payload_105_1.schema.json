@@ -1,0 +1,86 @@
+{
+  "description": "Payload UDP 105/1 — evento regional.",
+  "properties": {
+    "URI": {
+      "const": "105/1",
+      "title": "Uri",
+      "type": "string"
+    },
+    "id_alarme": {
+      "minimum": 1,
+      "title": "Id Alarme",
+      "type": "integer"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "codigo_evento": {
+      "enum": [
+        0,
+        1
+      ],
+      "title": "Codigo Evento",
+      "type": "integer"
+    },
+    "causa_raiz": {
+      "maxLength": 128,
+      "title": "Causa Raiz",
+      "type": "string"
+    },
+    "regra_disparada": {
+      "title": "Regra Disparada",
+      "type": "string"
+    },
+    "area_afetada": {
+      "maxLength": 64,
+      "title": "Area Afetada",
+      "type": "string"
+    },
+    "qtd_pacotes_associados": {
+      "minimum": 0,
+      "title": "Qtd Pacotes Associados",
+      "type": "integer"
+    },
+    "poligono": {
+      "anyOf": [
+        {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Poligono"
+    }
+  },
+  "required": [
+    "URI",
+    "id_alarme",
+    "timestamp",
+    "codigo_evento",
+    "causa_raiz",
+    "regra_disparada",
+    "area_afetada",
+    "qtd_pacotes_associados"
+  ],
+  "title": "Payload105_1",
+  "type": "object"
+}

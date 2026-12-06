@@ -1,0 +1,21 @@
+{
+  "URI": "99/1",
+  "idMU": 3,
+  "idAtivo": "TR1",
+  "numPct": 1520,
+  "timpeStamping": "2026-10-30T10:15:00.100Z",
+  "freqEnvioMS": 100,
+  "medidas": [
+    {
+      "fase": "A",
+      "tensao": 13800.0,
+      "corrente": 18.2,
+      "angTensao": 0.0,
+      "potApaVA": 251160.0,
+      "potReatVAr": 41000.0,
+      "potRealW": 247800.0,
+      "fatorP": 0.98,
+      "freq": 60.0
+    }
+  ]
+}

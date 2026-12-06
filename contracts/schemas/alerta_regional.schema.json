@@ -1,0 +1,221 @@
+{
+  "properties": {
+    "alerta_id": {
+      "title": "Alerta Id",
+      "type": "string"
+    },
+    "tipo": {
+      "const": "REGIONAL",
+      "title": "Tipo",
+      "type": "string"
+    },
+    "uri": {
+      "const": "105/1",
+      "title": "Uri",
+      "type": "string"
+    },
+    "estado": {
+      "enum": [
+        "ATIVO",
+        "NORMALIZADO"
+      ],
+      "title": "Estado",
+      "type": "string"
+    },
+    "reconhecido": {
+      "title": "Reconhecido",
+      "type": "boolean"
+    },
+    "area_afetada": {
+      "title": "Area Afetada",
+      "type": "string"
+    },
+    "fora_de_foco": {
+      "title": "Fora De Foco",
+      "type": "boolean"
+    },
+    "visivel_no_mapa": {
+      "title": "Visivel No Mapa",
+      "type": "boolean"
+    },
+    "causa_raiz": {
+      "title": "Causa Raiz",
+      "type": "string"
+    },
+    "regra_disparada": {
+      "title": "Regra Disparada",
+      "type": "string"
+    },
+    "qtd_consumidores_abertura": {
+      "title": "Qtd Consumidores Abertura",
+      "type": "integer"
+    },
+    "qtd_consumidores_restabelecimento": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Qtd Consumidores Restabelecimento"
+    },
+    "poligono": {
+      "anyOf": [
+        {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Poligono"
+    },
+    "poligono_ultimo": {
+      "anyOf": [
+        {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Poligono Ultimo"
+    },
+    "marcador": {
+      "anyOf": [
+        {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Marcador"
+    },
+    "id_alarme_abertura": {
+      "title": "Id Alarme Abertura",
+      "type": "integer"
+    },
+    "id_alarme_restabelecimento": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Id Alarme Restabelecimento"
+    },
+    "ts_abertura_src": {
+      "format": "date-time",
+      "title": "Ts Abertura Src",
+      "type": "string"
+    },
+    "ts_restabelecimento_src": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Ts Restabelecimento Src"
+    },
+    "duracao_s": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Duracao S"
+    },
+    "rx_abertura_iso": {
+      "format": "date-time",
+      "title": "Rx Abertura Iso",
+      "type": "string"
+    },
+    "atualizacoes": {
+      "title": "Atualizacoes",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "alerta_id",
+    "tipo",
+    "uri",
+    "estado",
+    "reconhecido",
+    "area_afetada",
+    "fora_de_foco",
+    "visivel_no_mapa",
+    "causa_raiz",
+    "regra_disparada",
+    "qtd_consumidores_abertura",
+    "qtd_consumidores_restabelecimento",
+    "poligono",
+    "poligono_ultimo",
+    "marcador",
+    "id_alarme_abertura",
+    "id_alarme_restabelecimento",
+    "ts_abertura_src",
+    "ts_restabelecimento_src",
+    "duracao_s",
+    "rx_abertura_iso",
+    "atualizacoes"
+  ],
+  "title": "AlertaRegional",
+  "type": "object"
+}

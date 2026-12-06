@@ -1,0 +1,39 @@
+{
+  "description": "Payload UDP 106/3 — falha de atuação (Módulo 6).",
+  "properties": {
+    "URI": {
+      "const": "106/3",
+      "title": "Uri",
+      "type": "string"
+    },
+    "id_rele": {
+      "minimum": 1,
+      "title": "Id Rele",
+      "type": "integer"
+    },
+    "estado_comandado": {
+      "enum": [
+        "ABERTO",
+        "FECHADO"
+      ],
+      "title": "Estado Comandado",
+      "type": "string"
+    },
+    "estado_atual": {
+      "enum": [
+        "ABERTO",
+        "FECHADO"
+      ],
+      "title": "Estado Atual",
+      "type": "string"
+    }
+  },
+  "required": [
+    "URI",
+    "id_rele",
+    "estado_comandado",
+    "estado_atual"
+  ],
+  "title": "Payload106_3",
+  "type": "object"
+}

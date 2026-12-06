@@ -1,0 +1,12 @@
+{
+  "alerta_id": "ATU-1",
+  "tipo": "ATUACAO",
+  "uri": "106/3",
+  "estado": "ATIVO",
+  "reconhecido": false,
+  "id_rele": 1,
+  "estado_comandado": "ABERTO",
+  "estado_atual": "FECHADO",
+  "ts_src": null,
+  "rx_iso": "2026-12-04T01:00:00Z"
+}

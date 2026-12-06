@@ -1,0 +1,56 @@
+{
+  "description": "Payload UDP 105/2 — oscilação pontual.",
+  "properties": {
+    "URI": {
+      "const": "105/2",
+      "title": "Uri",
+      "type": "string"
+    },
+    "id_alarme": {
+      "minimum": 1,
+      "title": "Id Alarme",
+      "type": "integer"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "codigo_evento": {
+      "const": 3,
+      "title": "Codigo Evento",
+      "type": "integer"
+    },
+    "causa_raiz": {
+      "maxLength": 128,
+      "title": "Causa Raiz",
+      "type": "string"
+    },
+    "regra_disparada": {
+      "title": "Regra Disparada",
+      "type": "string"
+    },
+    "id_consumidor": {
+      "minimum": 1,
+      "title": "Id Consumidor",
+      "type": "integer"
+    },
+    "frequencia_quedas": {
+      "minimum": 1,
+      "title": "Frequencia Quedas",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "URI",
+    "id_alarme",
+    "timestamp",
+    "codigo_evento",
+    "causa_raiz",
+    "regra_disparada",
+    "id_consumidor",
+    "frequencia_quedas"
+  ],
+  "title": "Payload105_2",
+  "type": "object"
+}
