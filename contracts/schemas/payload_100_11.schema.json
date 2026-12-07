@@ -1,5 +1,5 @@
 {
-  "description": "Pacote UDP 100/11 enviado (formato provisório).",
+  "description": "Pacote UDP 100/11 (formato confirmado pelo Módulo 1).",
   "properties": {
     "URI": {
       "const": "100/11",
@@ -27,13 +27,18 @@
         }
       ],
       "title": "Valor"
+    },
+    "reconhecimento": {
+      "title": "Reconhecimento",
+      "type": "boolean"
     }
   },
   "required": [
     "URI",
     "idMU",
     "parametro",
-    "valor"
+    "valor",
+    "reconhecimento"
   ],
   "title": "Payload100_11",
   "type": "object"

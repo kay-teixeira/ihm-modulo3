@@ -138,7 +138,7 @@ async def api_comando_medicao(
     prep = rt.store.prepare_comando_medicao(
         id_mu=body.idMU,
         parametro=body.parametro,
-        valor=float(body.valor),
+        valor=body.valor,
         rx_iso=_now_utc(),
     )
     if not prep.get("ok"):

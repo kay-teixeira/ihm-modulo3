@@ -642,6 +642,67 @@
       "title": "ComandoAtuadorInfo",
       "type": "object"
     },
+    "ComandoMedicaoInfo": {
+      "description": "Último comando 100/11 (pendente / confirmado / sem confirmação).",
+      "properties": {
+        "idMU": {
+          "title": "Idmu",
+          "type": "integer"
+        },
+        "parametro": {
+          "title": "Parametro",
+          "type": "string"
+        },
+        "valor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Valor"
+        },
+        "enviado_iso": {
+          "format": "date-time",
+          "title": "Enviado Iso",
+          "type": "string"
+        },
+        "estado": {
+          "enum": [
+            "PENDENTE",
+            "CONFIRMADO",
+            "SEM_CONFIRMACAO",
+            "SUBSTITUIDO"
+          ],
+          "title": "Estado",
+          "type": "string"
+        },
+        "resolvido_iso": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolvido Iso"
+        }
+      },
+      "required": [
+        "idMU",
+        "parametro",
+        "valor",
+        "enviado_iso",
+        "estado"
+      ],
+      "title": "ComandoMedicaoInfo",
+      "type": "object"
+    },
     "EstadoConfig": {
       "properties": {
         "zona_foco": {
@@ -1088,6 +1149,17 @@
       },
       "title": "Atuadores",
       "type": "object"
+    },
+    "comando_medicao": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ComandoMedicaoInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "metricas": {
       "additionalProperties": true,
