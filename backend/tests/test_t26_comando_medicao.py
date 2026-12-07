@@ -47,7 +47,7 @@ def test_t26_100_11_enviado_e_soe(med_env) -> None:
     client, capture = med_env
     r = client.post(
         "/api/comandos/medicao",
-        json={"idMU": 1, "parametro": "freqEnvioMS", "valor": 100.0},
+        json={"idMU": 1, "parametro": "taxa", "valor": 20},
     )
     assert r.status_code == 200
     body = r.json()
@@ -55,16 +55,36 @@ def test_t26_100_11_enviado_e_soe(med_env) -> None:
     assert body["payload"] == {
         "URI": "100/11",
         "idMU": 1,
-        "parametro": "freqEnvioMS",
-        "valor": 100.0,
+        "parametro": "taxa",
+        "valor": 20,
+        "reconhecimento": False,
     }
+    assert isinstance(body["payload"]["valor"], int)
     data, _ = capture.recvfrom(65535)
     enviado = json.loads(data.decode("utf-8"))
     assert enviado == body["payload"]
+    assert isinstance(enviado["valor"], int)
     soe = client.get("/api/state").json()["soe"]
     assert any(
         s["status"] == "ENVIADO" and s["motivo"] == "PARAMETRO_100_11" for s in soe
     )
+    cmd = client.get("/api/state").json()["comando_medicao"]
+    assert cmd["estado"] == "PENDENTE"
+    assert cmd["parametro"] == "taxa"
+
+
+def test_t26_valor_real_preservado(med_env) -> None:
+    client, capture = med_env
+    r = client.post(
+        "/api/comandos/medicao",
+        json={"idMU": 2, "parametro": "freqEnvioMS", "valor": 100.5},
+    )
+    assert r.status_code == 200
+    assert r.json()["payload"]["valor"] == 100.5
+    data, _ = capture.recvfrom(65535)
+    enviado = json.loads(data.decode("utf-8"))
+    assert enviado["valor"] == 100.5
+    assert enviado["reconhecimento"] is False
 
 
 def test_t26_validacoes(med_env) -> None:
@@ -83,3 +103,54 @@ def test_t26_validacoes(med_env) -> None:
         ).status_code
         == 422
     )
+    assert (
+        client.post(
+            "/api/comandos/medicao",
+            json={"idMU": 1, "parametro": "x", "valor": True},
+        ).status_code
+        == 422
+    )
+
+
+def test_t26_post_sem_reconhecimento_monta_udp(med_env) -> None:
+    """REST com 3 campos → 200; datagrama UDP traz reconhecimento=false."""
+    client, capture = med_env
+    r = client.post(
+        "/api/comandos/medicao",
+        json={"idMU": 1, "parametro": "taxa", "valor": 100},
+    )
+    assert r.status_code == 200
+    data, _ = capture.recvfrom(65535)
+    enviado = json.loads(data.decode("utf-8"))
+    assert enviado == {
+        "URI": "100/11",
+        "idMU": 1,
+        "parametro": "taxa",
+        "valor": 100,
+        "reconhecimento": False,
+    }
+    assert isinstance(enviado["valor"], int)
+
+
+def test_t26_post_ignora_reconhecimento_do_corpo(med_env) -> None:
+    """reconhecimento no corpo REST é ignorado; UDP sempre sai com false."""
+    client, capture = med_env
+    r = client.post(
+        "/api/comandos/medicao",
+        json={
+            "idMU": 1,
+            "parametro": "taxa",
+            "valor": 100,
+            "reconhecimento": True,
+        },
+    )
+    assert r.status_code == 200
+    data, _ = capture.recvfrom(65535)
+    enviado = json.loads(data.decode("utf-8"))
+    assert enviado == {
+        "URI": "100/11",
+        "idMU": 1,
+        "parametro": "taxa",
+        "valor": 100,
+        "reconhecimento": False,
+    }

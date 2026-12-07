@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from app.config import PROJECT_ROOT, Settings, get_settings
+from app.domain.models import Payload100_11
 from app.domain.zones import centro_mapa_foco, zona_por_consumidor
 
 AlertaEstado = Literal["ATIVO", "NORMALIZADO"]
@@ -338,6 +339,8 @@ class StateStore:
         self._load_atuadores_config()
         self.alertas_protecao: dict[str, ProtecaoAlert] = {}
         self.alertas_atuacao: dict[str, AtuacaoAlert] = {}
+        self._medicao_pendentes: dict[tuple[int, str], dict[str, Any]] = {}
+        self.comando_medicao: dict[str, Any] | None = None
         self.soe: deque[SoeRecord] = deque(maxlen=self.settings.historico_max)
         self.diagnostico: deque[dict[str, Any]] = deque(maxlen=200)
         self.outros_modulos: dict[str, OutroModulo] = {}
@@ -416,6 +419,8 @@ class StateStore:
             self._load_atuadores_config()
             self.alertas_protecao.clear()
             self.alertas_atuacao.clear()
+            self._medicao_pendentes.clear()
+            self.comando_medicao = None
             self.soe.clear()
             self.diagnostico.clear()
             self.outros_modulos.clear()
@@ -564,6 +569,7 @@ class StateStore:
             "medicao_por_mu": medicao,
             "filtragem_mod4": deepcopy(self.filtragem_mod4),
             "atuadores": atuadores,
+            "comando_medicao": deepcopy(self.comando_medicao),
             "metricas": deepcopy(self.metricas),
         }
 
@@ -1536,7 +1542,7 @@ class StateStore:
             }
 
     def prepare_comando_medicao(
-        self, *, id_mu: int, parametro: str, valor: float, rx_iso: datetime
+        self, *, id_mu: int, parametro: str, valor: float | int, rx_iso: datetime
     ) -> dict[str, Any]:
         """Valida e registra um comando 100/11 (sem enviar UDP). Toma o lock."""
         rx_iso = _parse_iso(rx_iso) or datetime.now(UTC)
@@ -1551,10 +1557,31 @@ class StateStore:
         if (
             isinstance(valor, bool)
             or not isinstance(valor, (int, float))
-            or not math.isfinite(valor)
+            or not math.isfinite(float(valor))
         ):
             return {"ok": False, "http": 422, "detail": "valor deve ser finito"}
         with self.lock:
+            chave = (id_mu, parametro)
+            anterior = self._medicao_pendentes.get(chave)
+            if anterior is not None and anterior.get("estado") == "PENDENTE":
+                final_ant = deepcopy(anterior)
+                final_ant["estado"] = "SUBSTITUIDO"
+                final_ant["resolvido_iso"] = _utc_iso(rx_iso)
+                if (
+                    self.comando_medicao is not None
+                    and self.comando_medicao.get("idMU") == id_mu
+                    and self.comando_medicao.get("parametro") == parametro
+                ):
+                    self.comando_medicao = final_ant
+            pendente = {
+                "idMU": id_mu,
+                "parametro": parametro,
+                "valor": valor,
+                "enviado_iso": _utc_iso(rx_iso),
+                "estado": "PENDENTE",
+            }
+            self._medicao_pendentes[chave] = pendente
+            self.comando_medicao = deepcopy(pendente)
             self.metricas["comandos_enviados"] += 1
             seq = self._bump_seq()
             soe = self.add_soe(
@@ -1572,18 +1599,114 @@ class StateStore:
                 lat_proc_ms=0.0,
             )
             soe_dict = soe.to_dict()
+            # reconhecimento nunca vem da requisição REST — sempre False no UDP.
+            payload = Payload100_11(
+                URI="100/11",
+                idMU=id_mu,
+                parametro=parametro,
+                valor=valor,
+                reconhecimento=False,
+            ).model_dump(mode="python")
             return {
                 "ok": True,
-                "payload": {
-                    "URI": "100/11",
-                    "idMU": id_mu,
-                    "parametro": parametro,
-                    "valor": valor,
-                },
+                "payload": payload,
+                "comando_medicao": deepcopy(self.comando_medicao),
                 "seq": seq,
                 "soe": soe_dict,
                 "evento": self._evento_comando("PARAMETRO_ENVIADO", seq, soe_dict),
             }
+
+    def apply_100_11_rx(
+        self,
+        payload: dict[str, Any],
+        *,
+        rx_iso: datetime,
+        lat_proc_ms: float,
+        copias: int,
+    ) -> dict[str, Any]:
+        """I10: eco se reconhecimento≠true; confirmação se reconhecimento=true."""
+        del lat_proc_ms, copias
+        rx_iso = _parse_iso(rx_iso) or datetime.now(UTC)
+        if payload.get("reconhecimento") is not True:
+            return self.note_eco("100/11")
+
+        id_mu = payload.get("idMU")
+        parametro = payload.get("parametro")
+        chave: tuple[int, str] | None = None
+        if (
+            not isinstance(id_mu, bool)
+            and isinstance(id_mu, int)
+            and isinstance(parametro, str)
+            and parametro
+        ):
+            chave = (id_mu, parametro)
+
+        pendente = self._medicao_pendentes.pop(chave, None) if chave else None
+        if pendente is None:
+            self.metricas["processados"] += 1
+            seq = self._bump_seq()
+            soe = self.add_soe(
+                rx_iso=rx_iso,
+                ts_src=None,
+                uri="100/11",
+                id_alarme=None,
+                codigo_evento=None,
+                area_afetada=None,
+                status="PROCESSADO",
+                motivo="RECONHECIMENTO_SEM_COMANDO",
+                alerta_id=None,
+                mensagem=(
+                    f"Reconhecimento 100/11 sem comando pendente "
+                    f"(idMU={id_mu!r}, parametro={parametro!r})"
+                ),
+                copias=1,
+                lat_proc_ms=0.0,
+            )
+            soe_dict = soe.to_dict()
+            return {
+                "status": "PROCESSADO",
+                "motivo": "RECONHECIMENTO_SEM_COMANDO",
+                "changed": True,
+                "soe": soe_dict,
+                "alerta": None,
+                "seq": seq,
+                "alerta_id": None,
+            }
+
+        final = deepcopy(pendente)
+        final["estado"] = "CONFIRMADO"
+        final["resolvido_iso"] = _utc_iso(rx_iso)
+        self.comando_medicao = final
+        self.metricas["processados"] += 1
+        self.metricas["comandos_confirmados"] += 1
+        seq = self._bump_seq()
+        soe = self.add_soe(
+            rx_iso=rx_iso,
+            ts_src=None,
+            uri="100/11",
+            id_alarme=None,
+            codigo_evento=None,
+            area_afetada=None,
+            status="PROCESSADO",
+            motivo="PARAMETRO_CONFIRMADO",
+            alerta_id=None,
+            mensagem=(
+                f"Parâmetro {pendente.get('parametro')} confirmado na MU "
+                f"{pendente.get('idMU')}"
+            ),
+            copias=1,
+            lat_proc_ms=0.0,
+        )
+        soe_dict = soe.to_dict()
+        return {
+            "status": "PROCESSADO",
+            "motivo": "PARAMETRO_CONFIRMADO",
+            "changed": True,
+            "soe": soe_dict,
+            "alerta": None,
+            "seq": seq,
+            "alerta_id": None,
+        }
 
     def list_atuadores(self) -> list[dict[str, Any]]:
         with self.lock:
@@ -1644,6 +1767,45 @@ class StateStore:
                             "COMANDO_SEM_CONFIRMACAO", seq, soe.to_dict()
                         )
                     )
+            for chave, pendente_m in list(self._medicao_pendentes.items()):
+                if pendente_m.get("estado") != "PENDENTE":
+                    continue
+                enviado_m = _parse_iso(pendente_m.get("enviado_iso"))
+                if (
+                    enviado_m is None
+                    or (agora - enviado_m).total_seconds()
+                    <= self.settings.cmd_confirm_timeout_s
+                ):
+                    continue
+                self._medicao_pendentes.pop(chave, None)
+                final_m = deepcopy(pendente_m)
+                final_m["estado"] = "SEM_CONFIRMACAO"
+                final_m["resolvido_iso"] = _utc_iso(agora)
+                self.comando_medicao = final_m
+                self.metricas["comandos_sem_confirmacao"] += 1
+                seq = self._bump_seq()
+                soe = self.add_soe(
+                    rx_iso=agora,
+                    ts_src=None,
+                    uri="100/11",
+                    id_alarme=None,
+                    codigo_evento=None,
+                    area_afetada=None,
+                    status="PROCESSADO",
+                    motivo="PARAMETRO_SEM_CONFIRMACAO",
+                    alerta_id=None,
+                    mensagem=(
+                        f"Parâmetro {pendente_m.get('parametro')} na MU "
+                        f"{pendente_m.get('idMU')} sem confirmação"
+                    ),
+                    copias=1,
+                    lat_proc_ms=0.0,
+                )
+                eventos.append(
+                    self._evento_silencio(
+                        "PARAMETRO_SEM_CONFIRMACAO", seq, soe.to_dict()
+                    )
+                )
             for at in self.atuadores.values():
                 rx_at = at.ultimo_rx_iso
                 if rx_at is None or at.sem_comunicacao:
