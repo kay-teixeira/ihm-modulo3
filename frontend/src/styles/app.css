@@ -470,3 +470,62 @@ button:hover {
     min-height: 40vh;
   }
 }
+
+/* ===== Filtragem (Módulo 4): taxa de eventos ===== */
+.filtragem-kpi {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0.4rem 0;
+  padding: 0.45rem 0.6rem;
+  background: #fff;
+  border: 1px solid var(--panel-border);
+}
+
+.filtragem-kpi-rate {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.filtragem-kpi-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.filtragem-kpi-unit {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.filtragem-kpi-total {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.filtragem-line-chart,
+.filtragem-mu-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid #d0d5d9;
+  margin: 0.3rem 0;
+}
+
+.filtragem-frozen {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+
+.painel-secao-titulo {
+  margin: 0.6rem 0 0.2rem;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--text);
+}
+
+

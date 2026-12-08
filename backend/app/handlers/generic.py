@@ -10,7 +10,7 @@ from app.domain.state import StateStore
 
 
 class GenericHandler:
-    """106/1 e 100/11 recebidos são eco do próprio envio: contam e descartam."""
+    """106/1 sempre eco; 100/11 eco se reconhecimento≠true, senão confirmação."""
 
     uris: Sequence[str] = (
         "100/11",
@@ -27,5 +27,13 @@ class GenericHandler:
         lat_proc_ms: float,
         copias: int,
     ) -> dict[str, Any]:
+        if uri == "100/11":
+            raw = payload if isinstance(payload, dict) else {}
+            return store.apply_100_11_rx(
+                raw,
+                rx_iso=rx_iso,
+                lat_proc_ms=lat_proc_ms,
+                copias=copias,
+            )
         del payload, rx_iso, lat_proc_ms, copias
         return store.note_eco(uri)

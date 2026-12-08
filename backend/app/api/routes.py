@@ -11,7 +11,7 @@ from typing import Any
 from fastapi import APIRouter, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import JSONResponse
 
-from app.domain.models import ComandoAtuadorReq, ComandoMedicao
+from app.domain.models import ComandoAtuadorReq, ComandoMedicaoRequest
 from app.domain.zones import zones_geojson
 from app.runtime import AppRuntime
 
@@ -123,7 +123,7 @@ async def api_comando_atuador(
 
 @router.post("/api/comandos/medicao")
 async def api_comando_medicao(
-    body: ComandoMedicao, request: Request
+    body: ComandoMedicaoRequest, request: Request
 ) -> JSONResponse:
     rt = _runtime(request)
     if not rt.settings.enable_commands:
@@ -138,7 +138,7 @@ async def api_comando_medicao(
     prep = rt.store.prepare_comando_medicao(
         id_mu=body.idMU,
         parametro=body.parametro,
-        valor=float(body.valor),
+        valor=body.valor,
         rx_iso=_now_utc(),
     )
     if not prep.get("ok"):

@@ -502,7 +502,7 @@ def scenario_comando_medicao(args: argparse.Namespace) -> None:
     http_json(
         f"{api}/api/comandos/medicao",
         method="POST",
-        body={"idMU": 1, "parametro": "freqEnvioMS", "valor": 100.0},
+        body={"idMU": 1, "parametro": "taxa", "valor": 20},
     )
 
 

@@ -10,6 +10,7 @@ from app.domain.models import (
     AlertaAtuacao,
     AlertaProtecao,
     Estado,
+    Payload100_11,
     WsTelemetria,
 )
 from pydantic import ValidationError
@@ -28,8 +29,10 @@ def test_t29_export_schemas_cobre_novos() -> None:
     assert "ws_telemetria.schema.json" in names
     assert "alerta_protecao.schema.json" in names
     assert "alerta_atuacao.schema.json" in names
+    assert "payload_100_11.schema.json" in names
     for name in (
         "payload_99",
+        "payload_100_11",
         "payload_102_1",
         "payload_104_1",
         "payload_106_2",
@@ -43,6 +46,32 @@ def test_t29_export_schemas_cobre_novos() -> None:
         assert path.is_file(), f"schema ausente: {path}"
         on_disk = json.loads(path.read_text(encoding="utf-8"))
         assert on_disk == EXPORT_MODELS[name].model_json_schema(mode="validation")
+
+
+def test_t29_payload_100_11_formato_real() -> None:
+    data = json.loads((EXAMPLES_DIR / "100_11_comando.json").read_text(encoding="utf-8"))
+    modelo = Payload100_11.model_validate(data)
+    assert modelo.reconhecimento is False
+    assert modelo.parametro == "taxa"
+    assert modelo.valor == 20
+    assert isinstance(modelo.valor, int)
+    schema = json.loads((SCHEMAS_DIR / "payload_100_11.schema.json").read_text(encoding="utf-8"))
+    assert "reconhecimento" in schema.get("properties", {})
+    assert set(schema.get("required", [])) >= {
+        "URI",
+        "idMU",
+        "parametro",
+        "valor",
+        "reconhecimento",
+    }
+    bad = dict(data)
+    bad["valor"] = True
+    try:
+        Payload100_11.model_validate(bad)
+        raise AssertionError("bool não deve ser aceito em valor")
+    except ValidationError:
+        pass
+
 
 
 def test_t29_alerta_sem_campos_mapa() -> None:

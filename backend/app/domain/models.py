@@ -540,8 +540,14 @@ class ComandoAtuadorReq(StrictModel):
     comando: Literal["ABRIR", "FECHAR"]
 
 
-class ComandoMedicao(StrictModel):
-    """Corpo REST/provisório 100/11 (envio — Etapa B)."""
+class ComandoMedicaoRequest(StrictModel):
+    """Corpo REST POST /api/comandos/medicao — só idMU, parametro e valor.
+
+    Campos extras (ex.: reconhecimento) são ignorados; o backend monta
+    Payload100_11 com reconhecimento=False no pacote UDP.
+    """
+
+    model_config = ConfigDict(extra="ignore", strict=True)
 
     idMU: Annotated[StrictInt, Field(ge=1)]
     parametro: Annotated[StrictStr, Field(min_length=1, max_length=64)]
@@ -558,13 +564,18 @@ class ComandoMedicao(StrictModel):
         return _net_str(value)
 
 
+# Alias histórico (mesmo contrato REST de 3 campos).
+ComandoMedicao = ComandoMedicaoRequest
+
+
 class Payload100_11(StrictModel):
-    """Pacote UDP 100/11 enviado (formato provisório)."""
+    """Pacote UDP 100/11 (formato confirmado pelo Módulo 1)."""
 
     URI: Literal["100/11"]
     idMU: Annotated[StrictInt, Field(ge=1)]
     parametro: Annotated[StrictStr, Field(min_length=1, max_length=64)]
     valor: StrictFloat | StrictInt
+    reconhecimento: StrictBool
 
     @field_validator("valor", mode="before")
     @classmethod
@@ -575,6 +586,27 @@ class Payload100_11(StrictModel):
     @classmethod
     def _param_ok(cls, value: str) -> str:
         return _net_str(value)
+
+
+class ComandoMedicaoInfo(StrictModel):
+    """Último comando 100/11 (pendente / confirmado / sem confirmação)."""
+
+    idMU: StrictInt
+    parametro: StrictStr
+    valor: StrictFloat | StrictInt
+    enviado_iso: datetime
+    estado: Literal["PENDENTE", "CONFIRMADO", "SEM_CONFIRMACAO", "SUBSTITUIDO"]
+    resolvido_iso: datetime | None = None
+
+    @field_validator("enviado_iso", "resolvido_iso", mode="before")
+    @classmethod
+    def _dt_fields(cls, value: Any) -> datetime | None:
+        return _dt_optional(value)
+
+    @field_validator("valor", mode="before")
+    @classmethod
+    def _valor_ok(cls, value: Any) -> float | int:
+        return _finite_number(value)
 
 
 class SoeEntry(StrictModel):
@@ -630,6 +662,7 @@ class Estado(StrictModel):
     medicao_por_mu: dict[str, MedicaoMU] = Field(default_factory=dict)
     filtragem_mod4: FiltragemMod4 | None = None
     atuadores: dict[str, AtuadorEstado] = Field(default_factory=dict)
+    comando_medicao: ComandoMedicaoInfo | None = None
     metricas: dict[str, Any]
 
 
